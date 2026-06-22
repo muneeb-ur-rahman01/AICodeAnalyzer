@@ -1,0 +1,32 @@
+﻿@model List<AICodeAnalyzer.DTOs.Repository.RepositoryDto>
+
+<h2>Repositories</h2>
+
+<a class="btn btn-primary mb-3" asp-action="Create">Add Repository</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Git URL</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var repo in Model)
+        {
+            <tr>
+                <td>@repo.Name</td>
+                <td>@repo.GitUrl</td>
+                <td>
+                    <a class="btn btn-sm btn-danger"
+                       asp-action="Delete"
+                       asp-route-id="@repo.Id">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

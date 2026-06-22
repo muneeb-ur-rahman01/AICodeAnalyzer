@@ -1,0 +1,74 @@
+﻿@model List<AICodeAnalyzer.DTOs.Repository.RepositoryDto>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Repositories</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Git URL</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @if (Model != null && Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.GitUrl</td>
+                    <td>
+                        <button class="btn btn-primary btn-sm"
+                                onclick="startScan(@item.Id)">
+                            Scan
+                        </button>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="3" class="text-center">
+                    No repositories found
+                </td>
+            </tr>
+        }
+
+    </tbody>
+</table>
+
+<hr />
+
+<h4>Scan Result</h4>
+
+<div id="scanResult" class="card p-3"></div>
+
+<script>
+    function startScan(repoId) {
+
+        fetch('/Scan/StartScan', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'repositoryId=' + repoId
+        })
+        .then(res => res.json())
+        .then(data => {
+
+            document.getElementById("scanResult").innerHTML = `
+                <h5>Status: ${data.status}</h5>
+                <p>Total Issues: ${data.totalIssues}</p>
+                <p>Critical Issues: ${data.criticalIssues}</p>
+                <p>Security Issues: ${data.securityIssues}</p>
+                <p>Code Smells: ${data.codeSmells}</p>
+            `;
+        });
+    }
+</script>

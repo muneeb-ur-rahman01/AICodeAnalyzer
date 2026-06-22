@@ -1,0 +1,43 @@
+name: CI Build
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+      # Checkout code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Setup .NET
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      # Restore dependencies
+      - name: Restore dependencies
+        run: dotnet restore
+
+      # Build project
+      - name: Build
+        run: dotnet build --no-restore --configuration Release
+
+      # Run tests (if any)
+      - name: Test
+        run: dotnet test --no-build --configuration Release
+
+      # Publish project
+      - name: Publish
+        run: dotnet publish -c Release -o out
+
+      # Docker build
+      - name: Build Docker image
+        run: docker build -t airesystem:latest -f Docker/Dockerfile .

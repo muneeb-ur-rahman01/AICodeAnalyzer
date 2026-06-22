@@ -1,0 +1,35 @@
+﻿@model AICodeAnalyzer.DTOs.Dashboard.DashboardDto
+
+<h2>Dashboard</h2>
+
+<div class="row mt-4">
+
+    <div class="col-md-3">
+        <div class="card p-3 shadow">
+            <h5>Total Repositories</h5>
+            <h3>@Model.TotalRepositories</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 shadow">
+            <h5>Total Scans</h5>
+            <h3>@Model.TotalScans</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 shadow">
+            <h5>Total Issues</h5>
+            <h3>@Model.TotalIssues</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 shadow">
+            <h5>Critical Issues</h5>
+            <h3>@Model.CriticalIssues</h3>
+        </div>
+    </div>
+
+</div>

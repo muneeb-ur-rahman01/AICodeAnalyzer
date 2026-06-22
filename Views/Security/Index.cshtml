@@ -1,0 +1,69 @@
+﻿@model List<AICodeAnalyzer.DTOs.Security.SecurityIssueDto>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="mb-4">Security Issues</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+@if (Model != null && Model.Any())
+{
+    <div class="alert alert-warning">
+        ⚠ Security vulnerabilities detected.
+    </div>
+}
+else
+{
+    <div class="alert alert-success">
+        ✅ No security issues found.
+    </div>
+}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <table class="table table-striped">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>File Path</th>
+                    <th>Vulnerability</th>
+                    <th>Severity</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.FilePath</td>
+                            <td>@item.Vulnerability</td>
+                            <td>@item.Severity</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="3" class="text-center">
+                            No records found
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+</div>
